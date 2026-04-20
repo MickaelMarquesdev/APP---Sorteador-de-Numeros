@@ -54,7 +54,7 @@ O objetivo é praticar conceitos de **Desenvolvimento Web**, com foco em manipul
 
 ## 📸 Preview
 
-![alt text](image.png)
+<img width="1866" height="913" alt="image" src="https://github.com/user-attachments/assets/939aea8c-dd62-4f4b-9ebd-0124e9798d2a" />
 
 ---
 

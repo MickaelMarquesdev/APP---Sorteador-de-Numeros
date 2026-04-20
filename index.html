@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteador de Números</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- Font  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght,XOPQ,XTRA,YOPQ,YTDE,YTFI,YTLC,YTUC@8..144,100..1000,96,468,79,-203,738,514,712&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Sora:wght@100..800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <main>
+        <section class="info">
+            <h3 id="title">ONLINE - GRATUITO</h3>
+            <h1>SORTEADOR DE NÚMEROS</h1>
+
+            <h3 class="title-description"> Como funciona o sorteador de números?</h3>
+            <p class="info-description">O sorteador utiliza um algoritmo de geração aleatória para criar
+                números dentro do intervalo especificado pelo usuário.
+            </p>
+
+            <h3 class="title-description"> Posso escolher o intervalo dos números?</h3>
+            <p class="info-description">Sim, você pode definir os valores mínimos e máximo para o
+                intervalo dos números sorteados.
+            </p>
+        </section>
+
+        <!-- Tela formulario -->
+        <section class="form" id="screen-form">
+            <form>
+                    <h3>QUERO SORTEAR:</h3>
+                    <p id="form-description">Defina o intervalo e a quantidade de números, clique em "SORTEAR" e veja os resultados na tela. É
+                        rápido e fácil!</p>
+
+                    <div class="inputs">
+
+                        <div class="input-group"> 
+                            <label for="quantidade">QUANTIDADE</label>
+                            <div class="card"> 
+                                <input type="number" id="quantidade" name="quantidade" placeholder="2">
+                            </div>
+                        </div>
+
+                        <div class="input-group"> 
+                            <label for="de">DE</label>
+                            <div class="card"> 
+                                <input type="number" id="de" name="de" placeholder="1">
+                            </div>
+                        </div>
+
+                        <div class="input-group"> 
+                            <label for="ate">ATÉ</label>
+                            <div class="card"> 
+                                <input type="number" id="ate" name="ate" placeholder="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <label class="toggle">
+                        <input type="checkbox" id="repetir" name="repetir">
+                        <span class="button"></span>
+                        Não repetir número
+                    </label>
+
+                    <button class="btn-sortear" type="button" onclick="sortear()">SORTEAR <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+        </section>
+
+        <!-- Tela resultado -->
+        <section  class="result" id="screen-result">
+            <div class="dados-bg" id="dados-bg"></div>
+
+            <div class="result-content">
+                <h3 class="result-title">NÚMEROS SORTEADOS</h3>
+
+                <div class="grid-number" id="grid-number"></div>
+
+                <button class="btn-sortear btn-novamente" onclick="voltarFormulario()"><i class="fa-solid fa-rotate-left"></i>SORTEAR NOVAMENTE</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,500 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Chrome, Edge, Opera, Safari */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+    -moz-appearance: textfield;
+}
+
+body {
+    background: 
+    linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.7)),
+    url(./img/image.png) no-repeat center/cover;
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+main {
+    display: flex;
+    gap: 100px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Estiliza o formulario */
+
+.form {
+    max-width: 400px;
+    width: 100%;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.form.saindo {
+    opacity: 0;
+    transform: translateX(30px);
+    pointer-events: none;
+}
+
+.form form {
+    padding: 32px;
+    border-radius: 16px;
+}
+
+.inputs {
+    display: flex;
+    gap: 16px;
+}
+
+/* grupo (label + card) */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* card do input */
+.card {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 120px;
+    height: 100px;
+
+    padding: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px; /* espessura da borda */
+
+    border-radius: 12px;
+
+    background: linear-gradient(91.26deg, #D586E0 0%, #91A1FA 98.93%);
+    background-size: 200%;
+
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+}
+
+.card:hover::before,
+.card:focus-within::before {
+    opacity: 1;
+    animation: borderMove 2s linear infinite;
+}
+
+@keyframes borderMove {
+    0% { background-position: 0%; }
+    100% { background-position: 200%; }
+}
+
+.card:hover,
+.card:focus-within {
+    box-shadow: 0 0 10px rgba(145, 161, 250, 0.3);
+}
+
+.input-group label {
+    font-family: "Roboto Flex", sans-serif;
+    font-weight: 700;
+    line-height: 150%;
+    text-align: center;
+    font-size: 16px;
+    color: #aaa;
+}
+
+.card input {
+
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: white;
+    
+}
+
+.card input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: bold;
+    opacity: 1;
+}
+
+
+.toggle input {
+    display: none;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.toggle .button {
+    width: 40px;
+    height: 22px;
+    background: #333;
+    border-radius: 20px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.toggle .button::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    background: #D9D9D9;
+    border-radius: 50%;
+
+    position: absolute;
+    top: 2px;
+    left: 2px;
+
+    transition: 0.3s;
+}
+
+.toggle input:checked + .button {
+    background: linear-gradient(91.26deg, #D586E0 0%, #91A1FA 98.93%);
+}
+
+.toggle input:checked + .button::after {
+    transform: translateX(18px);
+}
+
+input[type="number"] {
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    color: #fff;
+}
+
+button {
+    font-family: "Roboto Flex", sans-serif;
+    color: #fff;
+    font-size: 16px;
+    gap: 8px;
+    padding: 16px;
+    margin-top: 30px;
+    line-height: 150%;
+    align-items: center;
+    text-align: center;
+    flex-direction: row;
+    border: none;
+    border-radius: 8px;
+    background: #24222E;
+
+}
+
+button:hover {
+    background: #111012;
+}
+
+.btn-sortear {
+    position: relative;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 12px;
+
+    background: #111;
+    color: white;
+
+    cursor: pointer;
+    overflow: hidden; /* importante */
+}
+
+.btn-sortear::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 2px; /* controla espessura da borda */
+
+    border-radius: 12px;
+
+    background: linear-gradient(91.26deg, #D586E0 0%, #91A1FA 98.93%);
+    background-size: 200%;
+
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn-sortear:hover::before {
+    opacity: 1;
+    animation: borderMove 2s linear infinite;
+}
+
+@keyframes borderMove {
+    0% {
+        background-position: 0%;
+    }
+    100% {
+        background-position: 200%;
+    }
+}
+
+.btn-sortear::before {
+    background-size: 200%;
+}
+
+
+label {
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 400;
+    line-height: 150%;
+    margin-top: 15px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+form h3 {
+    font-family: 'Roboto Flex';
+    font-size: 20px;
+    line-height: 150%;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+#form-description {
+    
+    font-family: 'Roboto Flex';
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 150%;
+    color: #C7C9CC;
+}
+
+/* Indo Descrição do APP lado esquerdo*/
+
+.info {
+    max-width: 500px;
+    width: 100%;   
+}
+
+#title {
+    font-family: "Roboto Mono", sans-serif;
+    font-size: 16px;
+}
+
+h1 {
+    font-size: 72px;
+    font-family: "Sora", sans-serif;
+    line-height: 130%;
+    font-weight: 800;
+}
+
+.title-description {
+    font-family: "Roboto Flex";
+    font-size: 14px;
+    line-height: 150%;
+    padding: 10px;
+    color: #C58DE7;
+}
+
+.info-description {
+    font-family: 'Roboto Flex';
+    font-size: 14px;
+    line-height: 150%;
+    color: #C7C9CC;
+    text-align: justify;
+}
+
+section p {
+    font-size: 12px;
+}
+
+/* Animação Sortear form */
+
+.result-container {
+    height: 60px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.result {
+    font-size: 40px;
+    font-weight: bold;
+    color: #D586E0;
+}
+
+.result.animation {
+    animation: cair 0.2s infinite;
+}
+
+@keyframes cair {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translateY(10px) rotate(10deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+/* ========================
+   TELA DE RESULTADO
+   ======================== */
+
+.result {
+    display: none;
+    position: relative;
+    max-width: 400px;
+    width: 100%;
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 16px;
+ 
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+ 
+.result.visivel {
+    opacity: 1;
+    transform: translateX(0);
+}
+ 
+/* Dados girando no fundo */
+.dados-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+ 
+.dado-flutuante {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(213, 134, 224, 0.2);
+    border-radius: 10px;
+    animation: girarDado linear infinite;
+    opacity: 0.4;
+}
+ 
+@keyframes girarDado {
+    0%   { transform: rotate(0deg) translateY(0px); }
+    50%  { transform: rotate(180deg) translateY(-12px); }
+    100% { transform: rotate(360deg) translateY(0px); }
+}
+ 
+/* Conteúdo por cima dos dados */
+.result-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 32px 24px;
+    gap: 24px;
+}
+ 
+.result-title {
+    font-family: "Roboto Flex", sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+}
+ 
+/* Grid de cards com os números */
+.grid-number {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+ 
+.numero-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+ 
+    min-width: 80px;
+    min-height: 80px;
+    padding: 12px 16px;
+ 
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    border: 1.5px solid rgba(213, 134, 224, 0.35);
+ 
+    font-family: "Sora", sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: #D586E0;
+ 
+    opacity: 0;
+    transform: translateY(20px) scale(0.85);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+ 
+    box-shadow: 0 0 16px rgba(213, 134, 224, 0.08);
+}
+ 
+.numero-card.visivel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+ 
+.btn-novamente {
+    margin-top: 8px;
+    width: 100%;
+}
